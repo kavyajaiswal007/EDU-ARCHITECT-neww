@@ -6,9 +6,7 @@ import { AIChat } from './AIChat';
 import { BrandLogo } from './BrandLogo';
 import { Community } from './Community';
 import { motion, useScroll, useSpring } from 'motion/react';
-import { Canvas } from '@react-three/fiber';
 import { Github, Twitter, Linkedin, Mail } from 'lucide-react';
-import { Shishimanu } from './ShishimanuOrb';
 
 type RouteKey = '/' | '/features' | '/courses' | '/shishimanu' | '/community';
 
@@ -198,7 +196,7 @@ function FloatingAIButton({ onClick }: { onClick: () => void }) {
 function DeveloperButton() {
   return (
     <motion.a
-      href="https://kavya-resume-asmgunflk-kavya-jaiswals-projects.vercel.app/"
+      href="https://kavya-resume.vercel.app/"
       target="_blank"
       rel="noreferrer"
       initial={{ opacity: 0, y: 20, scale: 0.92 }}
@@ -296,94 +294,8 @@ function CommunityPage() {
 }
 
 function ShishimanuPage() {
-  const mouse = React.useRef<[number, number]>([0, 0]);
-
-  useEffect(() => {
-    const handleMouseMove = (event: MouseEvent) => {
-      mouse.current = [
-        (event.clientX / window.innerWidth) * 2 - 1,
-        -(event.clientY / window.innerHeight) * 2 + 1
-      ];
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
   return (
-    <section className="bg-[#050505] relative overflow-hidden pb-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-12 items-center mb-16">
-          <div>
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mb-8">
-              <BrandLogo
-                className="w-7 h-7 rounded-full overflow-hidden bg-indigo-600/10 border border-white/10 flex items-center justify-center shrink-0"
-                imageClassName="w-full h-full object-contain p-0.5"
-                fallbackClassName="w-full h-full rounded-full bg-indigo-600 flex items-center justify-center"
-                labelClassName="text-white text-[10px] font-bold"
-              />
-              <span className="text-xs font-medium text-indigo-200 tracking-wider uppercase">Sentient Guidance Layer</span>
-            </div>
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
-              Shishimanu is the adaptive intelligence behind every path, prompt, and breakthrough.
-            </h2>
-            <p className="text-lg text-indigo-100/60 leading-relaxed mb-8 max-w-2xl">
-              It studies learner behavior, identifies friction, restructures explanations, and builds personalized next
-              steps in real time. Instead of searching for what to do next, learners can ask and receive an
-              architected path instantly.
-            </p>
-            <div className="grid sm:grid-cols-3 gap-4">
-              <div className="rounded-3xl border border-white/10 bg-white/5 p-6">
-                <p className="text-[10px] uppercase tracking-[0.2em] text-indigo-200/60 mb-3">Learns You</p>
-                <p className="text-white font-semibold">Adapts pacing, depth, and explanation style dynamically.</p>
-              </div>
-              <div className="rounded-3xl border border-white/10 bg-white/5 p-6">
-                <p className="text-[10px] uppercase tracking-[0.2em] text-indigo-200/60 mb-3">Builds Paths</p>
-                <p className="text-white font-semibold">Turns goals into sequenced study arcs and project plans.</p>
-              </div>
-              <div className="rounded-3xl border border-white/10 bg-white/5 p-6">
-                <p className="text-[10px] uppercase tracking-[0.2em] text-indigo-200/60 mb-3">Guides Live</p>
-                <p className="text-white font-semibold">Offers instant help during doubt, blockers, and revision.</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="relative rounded-[2rem] overflow-hidden border border-white/10 bg-white/5 h-[520px] shadow-[0_0_80px_rgba(79,70,229,0.18)]">
-            <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 via-transparent to-purple-500/10" />
-            <Canvas camera={{ position: [0, 0, 5], fov: 45 }}>
-              <Shishimanu mouse={mouse} />
-            </Canvas>
-          </div>
-        </div>
-
-        <div className="grid lg:grid-cols-3 gap-6">
-          <div className="rounded-[2rem] border border-white/10 bg-white/5 p-8">
-            <p className="text-[10px] uppercase tracking-[0.2em] text-indigo-200/60 mb-4">Capability</p>
-            <h3 className="text-2xl font-bold text-white mb-4">Goal Decomposition</h3>
-            <p className="text-indigo-100/60 leading-relaxed">
-              Give Shishimanu a target like “become job-ready in frontend development” and it breaks the outcome into
-              milestones, modules, practice, and review loops.
-            </p>
-          </div>
-          <div className="rounded-[2rem] border border-white/10 bg-white/5 p-8">
-            <p className="text-[10px] uppercase tracking-[0.2em] text-indigo-200/60 mb-4">Capability</p>
-            <h3 className="text-2xl font-bold text-white mb-4">Context-Aware Support</h3>
-            <p className="text-indigo-100/60 leading-relaxed">
-              It responds based on learner intent, current struggles, and progress patterns, so every answer feels
-              like part of an ongoing mentorship loop.
-            </p>
-          </div>
-          <div className="rounded-[2rem] border border-white/10 bg-white/5 p-8">
-            <p className="text-[10px] uppercase tracking-[0.2em] text-indigo-200/60 mb-4">Capability</p>
-            <h3 className="text-2xl font-bold text-white mb-4">Progressive Mastery</h3>
-            <p className="text-indigo-100/60 leading-relaxed">
-              Concepts, assessments, and projects are continuously rebalanced so learners move from exposure to
-              confidence with less wasted effort.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+    <AIChat />
   );
 }
 
@@ -530,6 +442,7 @@ export default function App() {
   const [route, setRoute] = useState<RouteKey>(() => normalizePathname(window.location.pathname));
   const [pendingSection, setPendingSection] = useState<string | null>(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isChatOpen, setIsChatOpen] = useState(false);
   const showStandaloneHeader = true;
   const showFooter = route !== '/courses';
   const lockPageScroll = route === '/' || route === '/courses';
@@ -582,7 +495,11 @@ export default function App() {
   };
 
   const openShishimanu = () => {
-    navigate('/shishimanu');
+    setIsChatOpen(true);
+  };
+
+  const closeShishimanu = () => {
+    setIsChatOpen(false);
   };
 
   const handleContinueFromLogin = (_email: string) => {
@@ -634,6 +551,25 @@ export default function App() {
       )}
       {!activePage ? <DeveloperButton /> : null}
       {!activePage || route === '/courses' ? <FloatingAIButton onClick={openShishimanu} /> : null}
+      {isChatOpen ? (
+        <div className="fixed inset-0 z-[120] flex items-end justify-end bg-black/50 p-4 backdrop-blur-sm sm:p-6">
+          <button
+            type="button"
+            aria-label="Close chat overlay"
+            className="absolute inset-0"
+            onClick={closeShishimanu}
+          />
+          <motion.div
+            initial={{ opacity: 0, y: 24, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 24, scale: 0.96 }}
+            transition={{ duration: 0.28, ease: 'easeOut' }}
+            className="relative z-10 w-full max-w-2xl"
+          >
+            <AIChat embedded autoFocusInput onClose={closeShishimanu} />
+          </motion.div>
+        </div>
+      ) : null}
     </div>
   );
 }

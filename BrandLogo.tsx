@@ -9,7 +9,7 @@ type BrandLogoProps = {
   label?: string;
 };
 
-export const BRAND_LOGO_SRC = '/sm-removebg-preview.png';
+export const BRAND_LOGO_SRC = '/sm-logo.png';
 
 export function BrandLogo({
   alt = 'Shishimanu logo',
